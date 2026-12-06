@@ -374,30 +374,36 @@ now(function()
 end)
 
 later(function()
-  -- 1. まず mini.tabline 本体をセットアップ
   require('mini.tabline').setup()
 
   local latte = {
-    base = "#eff1f5",
-    mantle = "#e6e9ef",
-    surface0 = "#ccd0da",
-    text = "#4c4f69",
-    subtext0 = "#6c6f85",
-    blue = "#1e66f5",
-    maroon = "#e64553",
+    base = '#eff1f5',
+    mantle = '#e6e9ef',
+    surface0 = '#ccd0da',
+    text = '#4c4f69',
+    subtext1 = '#5c5f77',
+    subtext0 = '#6c6f85',
+    overlay1 = '#8c8fa1',
+    blue = '#1e66f5',
+    peach = '#fe640b',
   }
 
   -- 現在開いているバッファ
-  vim.api.nvim_set_hl(0, "MiniTablineCurrent", { fg = latte.blue, bg = latte.base, bold = true })
-  vim.api.nvim_set_hl(0, "MiniTablineModifiedCurrent", { fg = latte.maroon, bg = latte.base, bold = true })
-
-  -- バックグラウンドにあるバッファ
-  vim.api.nvim_set_hl(0, "MiniTablineHidden", { fg = latte.subtext0, bg = latte.mantle })
-  vim.api.nvim_set_hl(0, "MiniTablineModifiedHidden", { fg = latte.maroon, bg = latte.mantle })
+  vim.api.nvim_set_hl(0, 'MiniTablineCurrent', { fg = latte.text, bg = latte.base, bold = true })
+  vim.api.nvim_set_hl(0, 'MiniTablineModifiedCurrent', { fg = latte.peach, bg = latte.base, bold = true })
 
   -- 別ウィンドウで開いているバッファ
-  vim.api.nvim_set_hl(0, "MiniTablineVisible", { fg = latte.text, bg = latte.surface0 })
-  vim.api.nvim_set_hl(0, "MiniTablineModifiedVisible", { fg = latte.maroon, bg = latte.surface0 })
+  vim.api.nvim_set_hl(0, 'MiniTablineVisible', { fg = latte.subtext1, bg = latte.surface0 })
+  vim.api.nvim_set_hl(0, 'MiniTablineModifiedVisible', { fg = latte.peach, bg = latte.surface0 })
+
+  -- バックグラウンドにあるバッファ
+  vim.api.nvim_set_hl(0, 'MiniTablineHidden', { fg = latte.subtext0, bg = latte.mantle })
+  vim.api.nvim_set_hl(0, 'MiniTablineModifiedHidden', { fg = latte.peach, bg = latte.mantle })
+
+  -- タブラインの余白・切り詰め表示・タブページ表示
+  vim.api.nvim_set_hl(0, 'MiniTablineFill', { bg = latte.mantle })
+  vim.api.nvim_set_hl(0, 'MiniTablineTrunc', { fg = latte.overlay1, bg = latte.mantle })
+  vim.api.nvim_set_hl(0, 'MiniTablineTabpagesection', { fg = latte.blue, bg = latte.surface0, bold = true })
 end)
 
 later(function()
