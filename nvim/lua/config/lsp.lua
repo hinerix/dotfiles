@@ -89,6 +89,7 @@ local lsp_names = {
   'yamlls',
   'lua_ls',
   'vtsls',
+  'gopls',
 }
 
 vim.lsp.enable(lsp_names)
