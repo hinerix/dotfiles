@@ -1,16 +1,20 @@
 {
   "plugins": {
-    "ddc-ui-native": {
-      "rev": "7b946489962453c485b894c18dd8e81057dd8098",
-      "src": "https://github.com/Shougo/ddc-ui-native"
+    "goda-cmp-ui-native.vim": {
+      "rev": "58d34a686cc9f58a2a6113893337c6a389590212",
+      "src": "https://github.com/Shougo/goda-cmp-ui-native.vim"
     },
-    "ddc.vim": {
-      "rev": "6b48eb98d3603de12ebcad990d5e2d10a35be6ce",
-      "src": "https://github.com/Shougo/ddc.vim"
+    "goda-cmp.vim": {
+      "rev": "288c807e3ff7e113a0db574154a0e304aa28f007",
+      "src": "https://github.com/Shougo/goda-cmp.vim"
     },
-    "denops.vim": {
-      "rev": "eda22805e56f5b0aceaf7c28d529124ac9df27dc",
-      "src": "https://github.com/vim-denops/denops.vim"
+    "goda-skk.vim": {
+      "rev": "75164890990dee0c534bf9ba00f3dd970493afdd",
+      "src": "https://github.com/Shougo/goda-skk.vim"
+    },
+    "goda.vim": {
+      "rev": "4716a935a3530bc297c60ebc62408a1d922d2579",
+      "src": "https://github.com/Shougo/goda.vim"
     },
     "mini.nvim": {
       "rev": "39334e0f4dec24ef159945067e222318392a65c5",
@@ -28,14 +32,6 @@
       "rev": "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
-    },
-    "skkeleton": {
-      "rev": "2e68be0fa1d3f3bfdb15aeef22aa5b4d32022034",
-      "src": "https://github.com/vim-skk/skkeleton"
-    },
-    "skkeleton-indicator.nvim": {
-      "rev": "e8bba265ec363ab59db0dc59c1d12c070dc7c809",
-      "src": "https://github.com/delphinus/skkeleton-indicator.nvim"
     },
     "sqls.nvim": {
       "rev": "eaecd949e082b96e66533034adde60828c828990",

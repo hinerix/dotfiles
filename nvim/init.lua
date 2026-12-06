@@ -645,69 +645,111 @@ later(function()
   add({ 'https://github.com/jidn/vim-dbml' })
 end)
 
-later(function()
-  add({
-    'https://github.com/Shougo/ddc.vim',
-    'https://github.com/vim-denops/denops.vim',
-    'https://github.com/vim-skk/skkeleton',
-    'https://github.com/Shougo/ddc-ui-native',
-  })
-  vim.fn["ddc#custom#load_config"](vim.fn.expand("~/.config/nvim/lua/plugins/ddc/init.ts"))
-end)
-
 now(function()
+  local goda_config_dir = vim.fn.stdpath('config') .. '/lua/plugins/goda'
+  vim.g['goda_cmp#config_dir'] = goda_config_dir
+  vim.g['goda_skk#config_dir'] = goda_config_dir
+  vim.g['goda_skk#binary'] = vim.fn.stdpath('cache') .. '/goda-cmp/goda-cmp'
+
+  local goda_plugins = {
+    'goda.vim',
+    'goda-skk.vim',
+    'goda-cmp.vim',
+    'goda-cmp-ui-native.vim',
+  }
+  local build_pending = false
+  create_autocmd('PackChanged', {
+    callback = function(ev)
+      local name, kind = ev.data.spec.name, ev.data.kind
+      if vim.tbl_contains(goda_plugins, name) and (kind == 'install' or kind == 'update') and not build_pending then
+        build_pending = true
+        vim.api.nvim_create_autocmd('SafeState', {
+          once = true,
+          callback = function()
+            build_pending = false
+            vim.fn['goda_cmp#build']()
+          end,
+        })
+      end
+    end,
+  })
+
   add({
-   'https://github.com/vim-skk/skkeleton',
-   'https://github.com/vim-denops/denops.vim',
+    'https://github.com/Shougo/goda.vim',
+    'https://github.com/Shougo/goda-skk.vim',
+    'https://github.com/Shougo/goda-cmp.vim',
+    'https://github.com/Shougo/goda-cmp-ui-native.vim',
   })
-  local function skkeleton_init()
-    vim.fn['skkeleton#config']({
-      globalDictionaries = {
-        '~/.skk/SKK-JISYO.L',
-        '~/.skk/SKK-JISYO.jinmei',
-        '~/.skk/SKK-JISYO.geo',
-        '~/.skk/SKK-JISYO.station',
-        '~/.skk/SKK-JISYO.propernoun',
-      },
-      completionRankFile = '~/.skk/skkeleton/rank.json',
-      userDictionary = '~/.skk/skkeleton/.skkeleton',
-      registerConvertResult = true,
-      keepState = true,
-      eggLikeNewline = true,
-      immediatelyOkuriConvert = true,
-    })
-    vim.fn['skkeleton#register_keymap']('henkan', '<BS>', 'henkanBackward')
-    vim.fn['skkeleton#register_keymap']('henkan', 'X', '')
-  end
-  -- 初期化
-  vim.api.nvim_create_autocmd('User', {
-    pattern = 'skkeleton-initialize-pre',
+
+  create_autocmd('BufWritePost', {
+    pattern = goda_config_dir .. '/*.go',
     callback = function()
-      skkeleton_init()
+      vim.fn['goda_cmp#build']()
     end,
+    desc = 'Rebuild goda binary on Go config save',
   })
-  vim.api.nvim_create_autocmd('User', {
-    pattern = 'skkeleton-enable-pre',
+
+  create_autocmd('User', {
+    pattern = 'goda-skk-enable-pre',
     callback = function()
-    local ddc_events_list = { 'InsertEnter', 'TextChangedI', 'TextChangedP', 'TextChangedT' }
       vim.b.minicompletion_disable = true
-      vim.fn['ddc#custom#patch_global']('autoCompleteEvents', ddc_events_list)
-      vim.fn["ddc#enable"]()
+      vim.b.goda_cmp_prev_config = vim.fn['goda_cmp#get_buffer']()
+      vim.fn['goda_cmp#patch_buffer']({ autoComplete = true })
+      vim.fn['goda_cmp#enable']()
     end,
   })
-  vim.api.nvim_create_autocmd('User', {
-    pattern = 'skkeleton-disable-pre',
+  create_autocmd('User', {
+    pattern = 'goda-skk-disable-post',
     callback = function()
       vim.b.minicompletion_disable = false
-      vim.fn['ddc#custom#patch_global']('autoCompleteEvents', {})
+      vim.fn['goda_cmp#set_buffer'](vim.b.goda_cmp_prev_config or {})
     end,
   })
-  vim.keymap.set({ 'i', 'c', 't' }, '<C-j>', '<Plug>(skkeleton-enable)', { noremap = false })
+
+  vim.keymap.set({ 'i', 'c', 't' }, '<C-j>', '<Plug>(goda-skk-enable)', { remap = true })
 end)
 
 later(function()
-  add({ 'https://github.com/delphinus/skkeleton-indicator.nvim' })
-  require('skkeleton_indicator').setup()
+  vim.fn['goda_cmp#enable']()
+
+  vim.api.nvim_set_hl(0, 'GodaSkkStateLatin', { fg = 'NvimDarkBlue', bg = 'NvimLightGrey2', bold = true })
+  vim.api.nvim_set_hl(0, 'GodaSkkStateHira', { fg = 'NvimDarkGrey2', bg = 'NvimLightGreen', bold = true })
+  vim.api.nvim_set_hl(0, 'GodaSkkStateKata', { fg = 'NvimDarkGrey2', bg = 'NvimLightYellow', bold = true })
+  vim.api.nvim_set_hl(0, 'GodaSkkStateHankata', { fg = 'NvimDarkGrey2', bg = 'NvimLightMagenta', bold = true })
+  vim.api.nvim_set_hl(0, 'GodaSkkStateZenkaku', { fg = 'NvimDarkGrey2', bg = 'NvimLightBlue', bold = true })
+  vim.api.nvim_set_hl(0, 'GodaSkkStateAbbrev', { fg = 'NvimDarkGrey2', bg = 'NvimLightRed', bold = true })
+
+  local mode_labels = {
+    hira = 'ひら',
+    kata = 'カタ',
+    hankata = '半ｶﾀ',
+    zenkaku = '全英',
+    abbrev = 'abbr',
+  }
+  vim.fn['goda_skk#state_popup#config']({
+    labels = {
+      latin = '英字',
+      ['input'] = mode_labels,
+      ['input:okurinasi'] = mode_labels,
+      ['input:okuriari'] = mode_labels,
+      ['henkan'] = mode_labels,
+      ['escape'] = mode_labels,
+    },
+    highlights = {
+      latin = 'GodaSkkStateLatin',
+      hira = 'GodaSkkStateHira',
+      kata = 'GodaSkkStateKata',
+      hankata = 'GodaSkkStateHankata',
+      zenkaku = 'GodaSkkStateZenkaku',
+      abbrev = 'GodaSkkStateAbbrev',
+    },
+    opts = {
+      row = 1,
+      col = 1,
+      noautocmd = true,
+    },
+  })
+  vim.fn['goda_skk#state_popup#enable']()
 end)
 
 now(function()
