@@ -1,0 +1,23 @@
+# tuigreet configuration
+# System path: /etc/tuigreet/config.toml
+
+[session]
+command = "start-hyprland"
+
+[display]
+show_time = true
+time_format = "%Y-%m-%d(%a) %H:%M"
+align_greeting = "center"
+
+[remember]
+username = true
+user_session = true
+
+[secret]
+mode = "characters"
+characters = "*"
+
+[layout]
+width = 80
+container_padding = 1
+prompt_padding = 1
