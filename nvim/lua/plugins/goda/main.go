@@ -37,8 +37,8 @@ func main() {
 
 	b := cmp.New()
 	b.AddUI(native.New())
-	b.AddSource(skk.New(p))
-	b.AddSource(skkokuri.New(p))
+	b.AddSource(skk.New(p, skk.Params{ShowReading: true}))
+	b.AddSource(skkokuri.New(p, skkokuri.Params{ShowReading: true}))
 	b.PatchGlobal(cmp.Config{
 		UI:           "native",
 		AutoComplete: new(false),
@@ -58,10 +58,6 @@ func main() {
 				IsVolatile:            new(true),
 				MinAutoCompleteLength: new(2),
 			},
-		},
-		SourceParams: map[string]cmp.Params{
-			"skk":      {"showReading": true},
-			"skkokuri": {"showReading": true},
 		},
 	})
 	b.Main(p)

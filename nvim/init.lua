@@ -667,7 +667,7 @@ now(function()
           once = true,
           callback = function()
             build_pending = false
-            vim.fn['goda_cmp#build']()
+            vim.fn['goda#rebuild']('cmp')
           end,
         })
       end
@@ -684,7 +684,7 @@ now(function()
   create_autocmd('BufWritePost', {
     pattern = goda_config_dir .. '/*.go',
     callback = function()
-      vim.fn['goda_cmp#build']()
+      vim.fn['goda#rebuild']('cmp')
     end,
     desc = 'Rebuild goda binary on Go config save',
   })
