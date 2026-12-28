@@ -1,35 +1,35 @@
 {
   "plugins": {
     "goda-cmp-ui-native.vim": {
-      "rev": "58d34a686cc9f58a2a6113893337c6a389590212",
+      "rev": "e3782cc80e3f6652888080c72bcbb4b0434084c4",
       "src": "https://github.com/Shougo/goda-cmp-ui-native.vim"
     },
     "goda-cmp.vim": {
-      "rev": "288c807e3ff7e113a0db574154a0e304aa28f007",
+      "rev": "b3fa06499edfcd5d33078bc2526a8911923e7736",
       "src": "https://github.com/Shougo/goda-cmp.vim"
     },
     "goda-skk.vim": {
-      "rev": "75164890990dee0c534bf9ba00f3dd970493afdd",
+      "rev": "7177fca4802ea48fa5d1bfa42670b85fbe713247",
       "src": "https://github.com/Shougo/goda-skk.vim"
     },
     "goda.vim": {
-      "rev": "4716a935a3530bc297c60ebc62408a1d922d2579",
+      "rev": "aa0609e0cbfaac457166924a99b223d630446a00",
       "src": "https://github.com/Shougo/goda.vim"
     },
     "mini.nvim": {
-      "rev": "0c217d265e70fa769ddd4f86d2d147134ed315a4",
+      "rev": "017e1379c5a2670f4556de5354c2b8598976cb5e",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "nvim": {
-      "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
+      "rev": "0fc09c2756ba025daca0ade5134665cadd78c5c9",
       "src": "https://github.com/catppuccin/nvim"
     },
     "nvim-lspconfig": {
-      "rev": "06aa01dd2fbc5ae0b0da17789c04d1a2c793e731",
+      "rev": "d74c816c4917a3b752adb68b24f82c3900088705",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-treesitter": {
-      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+      "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -46,7 +46,7 @@
       "src": "https://github.com/jidn/vim-dbml"
     },
     "vimdoc-ja": {
-      "rev": "23bb2bcc8b4fdb90c126a01967fc29e22b516bbd",
+      "rev": "ce6b8e31b06ece5d372e54829a70fd53500af6a0",
       "src": "https://github.com/vim-jp/vimdoc-ja"
     }
   }
