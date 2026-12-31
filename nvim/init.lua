@@ -707,6 +707,7 @@ now(function()
   })
 
   vim.keymap.set({ 'i', 'c', 't' }, '<C-j>', '<Plug>(goda-skk-enable)', { remap = true })
+  vim.keymap.set({ 'n', 'x' }, '<C-j>', '<Plug>(goda-skk-reconvert)', { remap = true })
 end)
 
 later(function()

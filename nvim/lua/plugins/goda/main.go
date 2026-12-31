@@ -25,6 +25,9 @@ func main() {
 		EggLikeNewline:          true,
 		ImmediatelyOkuriConvert: new(true),
 		Keymaps: map[string]map[string]string{
+			"input": {
+				"<c-z>": "kakuteiUndo",
+			},
 			"henkan": {
 				"<bs>": "henkanBackward",
 				"X":    "",
